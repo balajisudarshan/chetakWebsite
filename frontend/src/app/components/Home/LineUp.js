@@ -1,44 +1,28 @@
-import COLORS from '@/consts/COLORS'
-import React from 'react'
-import { Cormorant_Garamond, Playfair_Display } from "next/font/google";
-import Image from "next/image";
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["600"],
-  style: ["normal", "italic"],
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: "600",
-  style: "normal",
-});
+import COLORS from "@/consts/COLORS";
+import React from "react";
+import SectionHeading from "../SectionHeading";
+import LineUpCard from "./cards/LineUpCard";
 
 const LineUp = () => {
-    return (
-        <div className='min-h-screen p-20 bg-gray-50/5'>
-            <p
-                className="mb-6 text-[12px] uppercase tracking-[0.35em]"
-                style={{ color: COLORS.textSecondary }}
-            >
-                Line Up
-            </p>
-            <h1
-                className={`${cormorant.className}
-  text-[52px]
-  leading-[0.98]
-  tracking-tight
-  text-[#111111]
-  sm:text-[42px]
-  md:text-[52px]
-  lg:text-[62px]
-  xl:text-[72px]`}
-            >
-                Four Scooters. One Quiet Promise
-            </h1>
-        </div>
-    )
-}
+  return (
+    <section className="min-h-screen bg-gray-50/5 px-5 py-12 sm:px-8 md:px-12 lg:px-20 lg:py-20">
+      <p
+        className="mb-4 text-[11px] uppercase tracking-[0.35em] sm:text-[12px]"
+        style={{ color: COLORS.textSecondary }}
+      >
+        Line Up
+      </p>
 
-export default LineUp
+      <SectionHeading text="Four Scooters. One Promise" />
+
+      <div className="mt-12 grid grid-cols-1 md:grid-cols-2">
+        <LineUpCard model="3503" price="₹1,52,000" />
+        <LineUpCard model="3502" price="₹1,52,000" />
+        <LineUpCard model="3501" price="₹1,52,000" />
+        <LineUpCard model="2501" price="₹1,52,000" />
+      </div>
+    </section>
+  );
+};
+
+export default LineUp; 
